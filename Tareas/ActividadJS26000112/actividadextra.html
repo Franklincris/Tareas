@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Juego: Mayor o Menor</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    input, button { margin: 5px; padding: 5px; }
+    #mensaje { margin-top: 20px; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <h2>Juego: Adivina si tu número es Mayor, Menor o Igual</h2>
+
+  <div id="registro">
+    <label>Nombre:</label>
+    <input type="text" id="nombre"><br>
+    <label>Carnet:</label>
+    <input type="text" id="carnet"><br>
+    <button onclick="iniciarJuego()">Iniciar Juego</button>
+  </div>
+
+  <div id="juego" style="display:none;">
+    <p>Ingrese un número entre 3 y 6:</p>
+    <input type="number" id="numeroUsuario" min="3" max="6"><br>
+    
+    <p>¿Su número es mayor, menor o igual al de la computadora?</p>
+    <button onclick="adivinar('mayor')">Mayor</button>
+    <button onclick="adivinar('menor')">Menor</button>
+    <button onclick="adivinar('igual')">Igual</button>
+
+    <div id="mensaje"></div>
+    <button id="reiniciarBtn" style="display:none;" onclick="reiniciar()">Jugar otra vez</button>
+  </div>
+
+  <script>
+    var nombreJugador = "";
+    var carnetJugador = "";
+    var numeroComputadora = 0;
+
+    function iniciarJuego() {
+      nombreJugador = document.getElementById("nombre").value;
+      carnetJugador = document.getElementById("carnet").value;
+
+      if(nombreJugador === "" || carnetJugador === "") {
+        alert("Por favor ingrese su nombre y número de carnet.");
+        return;
+      }
+
+      document.getElementById("registro").style.display = "none";
+      document.getElementById("juego").style.display = "block";
+
+      generarNumeroComputadora();
+      document.getElementById("mensaje").textContent = "¡El juego ha comenzado!";
+    }
+
+    function generarNumeroComputadora() {
+      numeroComputadora = Math.floor(Math.random() * 9) + 1; // 1 a 9
+      console.log("Número computadora (solo para debug):", numeroComputadora);
+    }
+
+    function adivinar(eleccion) {
+      var numeroUsuario = parseInt(document.getElementById("numeroUsuario").value);
+      
+      if(isNaN(numeroUsuario) || numeroUsuario < 3 || numeroUsuario > 6) {
+        alert("Ingrese un número válido entre 3 y 6.");
+        return;
+      }
+
+      var resultado = "";
+      if(
+        (eleccion === "mayor" && numeroUsuario > numeroComputadora) ||
+        (eleccion === "menor" && numeroUsuario < numeroComputadora) ||
+        (eleccion === "igual" && numeroUsuario === numeroComputadora)
+      ) {
+        resultado = "¡Ha adivinado!";
+      } else {
+        resultado = "No adivinó :(";
+      }
+
+      document.getElementById("mensaje").textContent =
+        "La computadora eligió " + numeroComputadora +
+        ", usted eligió " + numeroUsuario +
+        ". Su elección es " + eleccion + ". " + resultado;
+
+    
+      document.getElementById("reiniciarBtn").style.display = "inline-block";
+    }
+
+    function reiniciar() {
+      generarNumeroComputadora();
+      document.getElementById("mensaje").textContent = "¡Nuevo intento! Ingrese su número y adivinanza.";
+      document.getElementById("numeroUsuario").value = "";
+      document.getElementById("reiniciarBtn").style.display = "none";
+    }
+  </script>
+
+</body>
+</html>
